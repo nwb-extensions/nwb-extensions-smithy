@@ -190,7 +190,7 @@ def configure_github_team(meta, gh_repo, org, namespace, gh):
                 team_name,
                 "The {} {} contributors!".format(choice(superlative), team_name),
             )
-            team.add_to_repos(gh_repo)
+            team.update_team_repository(gh_repo, "admin")
         except GithubException as gh_except:
             if get_github_exception_msg(gh_except) == u"Name has already been taken":
                 raise RuntimeError(
@@ -245,6 +245,6 @@ def configure_github_team(meta, gh_repo, org, namespace, gh):
         )
 
         team = get_cached_team(org, maintainer_team)
-        team.add_to_repos(gh_repo)
+        team.update_team_repository(gh_repo, "admin")
 
     return maintainers, current_maintainers, new_org_members
