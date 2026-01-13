@@ -6,6 +6,8 @@ for d in */ ; do
     if nwb-extensions-smithy init --register-github "$d"; then
       git rm -r "$d"
       git commit -m "Remove staged extension $d [skip ci]"
+    else
+      exit 1
   	fi
   fi
 done
